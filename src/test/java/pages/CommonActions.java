@@ -9,15 +9,15 @@ import java.time.Duration;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-/**
- * CommonActions encapsulates shared WebDriver waits, URL checks,
- * and common page title locators reused across all DemoQA pages.
- */
+// CommonActions encapsulates shared WebDriver waits, URL checks,
+// and common page title locators reused across all DemoQA pages.
+
 public class CommonActions {
     protected WebDriver driver;
     protected WebDriverWait wait;
 
-    // Shared locator for the <h5> form heading (e.g., "Student Registration Form")
+    // Shared locators for the main <h1> page heading and <h5> form subheading
+    private final By pageHeading = By.tagName("h1");
     private final By formTitle = By.tagName("h5");
 
     public CommonActions(WebDriver driver) {
@@ -29,6 +29,13 @@ public class CommonActions {
     public void verifyUrl(String expectedUrl) {
         wait.until(ExpectedConditions.urlToBe(expectedUrl));
         assertEquals(expectedUrl, driver.getCurrentUrl());
+    }
+
+    // Verifies the main <h1> page heading (e.g., "Web Tables", "Practice Form",
+    // "Select Menu")
+    public void verifyPageHeading(String expectedHeading) {
+        String actualHeading = wait.until(ExpectedConditions.visibilityOfElementLocated(pageHeading)).getText();
+        assertEquals(expectedHeading, actualHeading);
     }
 
     // Verifies the <h5> section heading text
